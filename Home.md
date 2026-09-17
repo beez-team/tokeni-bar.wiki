@@ -1,12 +1,16 @@
 # Tokeni Bar
 
-Tokeni Bar는 AI 코딩 에이전트의 토큰·쿼터 상태를 메뉴바에서 확인하고,
-검증된 토큰 사용량으로 다섯 종류의 픽셀 펫을 키우는 macOS 앱입니다.
+Tokeni Bar는 AI 코딩 에이전트의 토큰·쿼터 상태를 메뉴바에서 확인하고, 검증된
+토큰 사용량으로 세 세대 열다섯 종의 픽셀 펫을 발견하고 키우는 macOS 앱입니다.
+검증된 Windows portable ZIP도 macOS 파일과 함께 GitHub Release에 게시합니다.
 
-확인할 수 없는 쿼터나 비용은 추정하지 않고 **사용 불가** 또는 **오래됨**으로
-표시합니다. 프롬프트, 응답, 인증 토큰과 쿠키는 저장하지 않습니다.
+제품 설명과 사용 문서의 기준은
+[Tokeni Bar 본 저장소](https://github.com/90ms/tokeni-bar)입니다. 이 Wiki는 최신
+문서를 찾기 위한 입구로만 사용하며, 기능 설명은 저장소 문서를 따릅니다.
 
-## 빠른 설치
+## 설치
+
+macOS (Homebrew):
 
 ```bash
 brew install --formula 90ms/tap/tokeni-bar
@@ -14,176 +18,38 @@ tokeni-bar --install-app
 tokeni-bar
 ```
 
-macOS 14 Sonoma 이상과 최신 Xcode Command Line Tools가 필요합니다.
-Homebrew가 신뢰를 요구하면 tap 전체가 아니라
-`brew trust --formula 90ms/tap/tokeni-bar`로 이 Formula만 신뢰합니다.
+macOS 14 Sonoma 이상과 최신 Xcode Command Line Tools가 필요합니다. Homebrew가
+신뢰를 요구하면 `brew trust --formula 90ms/tap/tokeni-bar`로 이 Formula만
+신뢰합니다.
 
-## 주요 기능
-
-- Codex, Claude Code, Grok, Gemini CLI와 OpenCode 사용량을 한곳에서 확인
-- 가장 낮은 쿼터, 선택한 제공자, 월 예상 비용 또는 펫 상태를 메뉴바에 표시
-- 부화·진화할 에너지가 모이면 메뉴바 단색 상태 아이콘에 준비 뱃지 표시
-- 제공자별 핵심 쿼터를 카드로 요약하고 추가 쿼터·토큰·비용·출처는 상세 보기로 제공
-- 최근 24시간·7일·30일의 로컬 사용량 기록
-- 잔여량·초기화 임박·월 예산·연결 이상을 각각 설정하는 사용량 알림
-- 성장 단계, 종류, 기본색·프리즘 변형, 이름·성격·친밀도·추억과 자동 활동 출석을 포함한 Tokeni 펫
-- 친밀도 단계 보상과 별조각으로 구매하는 시간제 행동 에너지 부스터
-- 별조각으로 영구 해금하고 착용하는 애니메이션 펫 꾸미기
-- 모든 데스크톱 위에 배치할 수 있는 선택형 플로팅 펫
-
-## 메뉴바 팝오버
-
-팝오버의 헤더와 하단 액션은 고정되고 제공자 및 펫 영역만 스크롤됩니다.
-사용량을 먼저 표시하고 펫 카드는 그 아래에 항상 표시합니다.
-제공자 카드는 첫 번째 핵심 쿼터와 초기화 시각을 먼저 보여주며
-**상세 보기**에서 나머지 쿼터, 토큰, API 환산 참고 비용, 데이터 출처와
-갱신 시각을 확인할 수 있습니다. 축소 모드에서도 상세 보기는 유지됩니다.
-
-하단에서는 사용량 기록을 바로 열 수 있고 설정과 종료에 접근할 수 있습니다.
-
-## 사용량 알림과 연결 상태
-
-**설정 → 알림**은 사용량, 갱신, 시스템 상태와 전달 설정으로 나뉘며 다음
-알림을 독립적으로 켜고 끌 수 있습니다.
-
-- 잔여 쿼터가 설정한 기준 아래로 내려갈 때
-- 쿼터 초기화까지 1시간이 남았을 때
-- 월 예상 비용이 설정한 예산을 넘을 때
-- 제공자 연결에 사용자 조치가 필요할 때
-
-같은 쿼터 주기에는 같은 알림을 한 번만 보내며, 잔여량과 초기화 알림이 동시에
-해당하면 한 메시지로 묶습니다. 메시지에는 초기화까지 남은 시간과 현재 잔여량을
-함께 표시합니다. 조용한 시간에는 알림 소리를 내지 않으며, 알림을 누르면 관련
-설정으로 이동합니다.
-
-최근의 검증된 사용 기록이 충분할 때만 초기화 전 소진 가능성을 예측합니다.
-데이터가 부족하거나 오래됐으면 예측값을 만들지 않습니다.
-
-Claude 연결은 **연결됨**, **로컬 사용량만**, **인증 필요**, **세션 만료**,
-**오래됨**으로 구분합니다. 잠긴 Mac을 푼 뒤 백그라운드 새로고침은 Keychain
-인증창을 띄우지 않고 실패 상태를 표시하며, 사용자가 연결을 선택했을 때만
-인증 UI를 요청합니다.
-
-**설정 → 일반 → 제공자**의 한 행에서 제공자 활성화, 연결 상태와 연결 작업을
-함께 관리합니다. 사용량 기록 창은 표본 수와 최근 시각을 표시하며 전체 삭제
-전 이 Mac에서 지울 기록 수를 다시 확인합니다.
-
-## 펫 성장과 제공자별 토큰
-
-펫 도감의 **행동 에너지**에서는 오늘 성장에 반영된 토큰을 Codex, Claude Code
-등 제공자별로 나누어 확인할 수 있습니다. 제공자별 숫자의 합계, 오늘 에너지
-목표와 다음 에너지 1에 필요한 추가 토큰도 함께 표시됩니다.
-
-완전한 일일 합계를 제공하지 않는 CLI는 Tokeni Bar가 확인한 세션·누적
-증가분만 반영합니다. 신뢰할 수 있는 값이 아직 없으면 0으로 표시하지 않고
-**확인 대기**로 구분합니다.
-
-그날 처음 확인된 성장 활동이 반영되면 활동 출석도 자동으로 완료됩니다.
-별도의 출석 버튼을 매일 누를 필요가 없습니다.
-
-Codex의 계정 일일 사용량은 같은 계정의 여러 PC 사용량을 합산하지만 당일
-버킷이 아직 없을 수 있습니다. 최근 3일 안에 도착한 최신 확정값은 원래 사용
-날짜의 성장량으로 계산해 확인된 날 행동 에너지에 정산합니다. 팝오버와 도감은
-**오늘 사용량 확정**, **오늘 집계 대기**, **오늘 정산**과 조회 오류를 구분합니다.
-
-메뉴바 앱은 터미널보다 제한된 실행 경로를 사용할 수 있으므로 Homebrew뿐 아니라
-`~/.local/bin`, Volta, asdf, Bun, mise, nvm과 fnm의 사용자 설치 위치에서도
-Codex를 찾습니다. nvm/fnm 설치에서는 Codex와 같은 디렉터리의 `node`도 실행할
-수 있도록 경로를 보완합니다. 조회 오류가 계속되면 터미널에서 `codex`를 한 번
-실행해 로그인과 CLI 업데이트를 확인한 뒤 Tokeni Bar를 다시 시작하세요.
-
-## 펫 수집과 개체 기록
-
-검증된 토큰 50,000개마다 행동 에너지 1을 얻습니다. 부화와 진화는 자동으로
-진행되지 않으며 사용자가 에너지를 소비해 직접 결정합니다. ByteBot, CacheCat,
-StackFox, PromptPup, NullSlime은 같은 기본 확률로 부화하고, 중복 부화 5회 뒤
-다음 알은 아직 만나지 못한 종을 보장합니다.
-
-펫은 부화할 때 기본색 92% 또는 프리즘 8%로 정해지고 그 변형을 성체까지
-유지합니다. 기본색이 11번 연속 나오면 12번째 부화는 프리즘입니다. 두 변형은
-시각적 수집 요소이며 성장량, 비용, 보상이나 확률에 능력치 차이를 만들지
-않습니다.
-
-1세대 핵심 도감은 5종 × 기본색·프리즘의 10개 발견입니다. 실제로 만난
-유년기·성장기·성체 모습은 각 발견의 성장 앨범에 남습니다. 기존 희귀·영웅
-리소스는 레거시 바디 컬러로, 전설 리소스는 프리즘으로 사용됩니다. 여기서
-레거시는 현재 컬러 이름이며 자산 이전 기능을 뜻하지 않습니다.
-
-각 펫에는 최대 24자의 로컬 이름, 표현 전용 성격, 5단계 친밀도와 구조화된
-추억이 남습니다. 추억은 부화, 진화, 첫 토닥임, 친밀도 상승과 여정 완료만
-기록하며 작업 내용이나 사용량 숫자는 저장하지 않습니다. 완료한 펫도 개체
-기록을 유지해 다시 대표 펫으로 표시할 수 있습니다.
-
-친밀도 레벨 2·3·4·5를 세대별로 처음 달성하면 2배 부스터, 3배 부스터,
-반딧불 오라, 5배 부스터와 궤도 오라를 차례로 얻습니다. 부스터로 추가된
-에너지는 친밀도를 다시 증폭하지 않습니다.
-
-## 행동 에너지 부스터
-
-| 부스터 | 지속 시간 | 가격 |
-|---|---:|---:|
-| 2배 | 30분 | 별조각 80개 |
-| 3배 | 20분 | 별조각 150개 |
-| 5배 | 10분 | 별조각 280개 |
-
-부스터는 동시에 하나만 활성화할 수 있습니다. 활성 중 새로 검증된 기본 행동
-에너지에만 배율을 적용하고 활성·종료 시각을 로컬에 저장합니다. 앱을 종료하고
-다시 열어도 지속 시간이 초기화되지 않으며 추가 보너스 에너지에는 배율을 중복
-적용하지 않습니다.
-
-## 별조각 꾸미기
-
-자동 활동 출석, 새로운 펫 발견, 성체 여정과 도감 달성으로 얻은 별조각은 펫 도감에서
-영구 꾸미기를 구매하는 데 사용합니다.
-
-| 슬롯 | 꾸미기 | 가격 |
-|---|---|---:|
-| 오라 | 반짝임 / 픽셀 하트 / 반딧불 / 궤도 / 밤하늘 링 | 60 / 80 / 130 / 180 / 200 |
-| 배경 | 터미널 나이트 / 구름 정원 / 노을 그리드 / 픽셀 숲 | 160 / 220 / 240 / 260 |
-| 바디 컬러 | 레거시 블루 / 레거시 바이올렛 | 90 / 110 |
-
-펫 관리 화면은 **내 펫·도감·동료·꾸미기**로 나뉩니다. 꾸미기는 슬롯과 보유
-상태로 필터링할 수 있고 보유·착용 상태를 별도 아이콘으로 표시합니다. 구매한
-꾸미기는 메뉴 팝오버, 펫 관리 화면과 화면 위 펫에 함께 적용됩니다. 완료한
-동료의 상세 화면에서는 성격, 친밀도와 전체 추억을 확인할 수 있습니다.
-꾸미기는 성장 에너지, 변형, 보상이나 보장 확률에 영향을 주지 않습니다.
-
-구매 전에는 현재 모습과 적용 후 모습을 전체 펫으로 비교할 수 있고, 부족한
-별조각 수와 획득 경로를 확인할 수 있습니다. 반짝임·궤도·후광 애니메이션은
-**끔**, **은은하게**, **풍부하게** 중에서 선택할 수 있으며 밝은 배경에서도
-형태가 보이도록 대비를 보정합니다.
-
-도감은 수집 현황, 성장 앨범과 가장 가까운 종·프리즘 보장을 먼저 보여줍니다.
-펫과 꾸미기의 차이는 수치 우위가 아니라 외형, 동작과 개체 기록에 집중합니다.
-
-## 화면 위 펫
-
-**설정 → Tokeni → 화면 위에 펫 표시**에서 플로팅 펫을 활성화할 수 있습니다.
-
-- 작게·보통·크게 중 크기 선택
-- 드래그한 위치 저장
-- 위치 잠금과 마우스 클릭 통과
-- 위치 초기화 및 모니터 구성 변경 시 화면 안으로 복구
-- 모든 데스크톱 Space와 지원되는 전체화면 앱에 표시
+Windows: [GitHub Releases](https://github.com/90ms/tokeni-bar/releases)에서
+portable ZIP을 내려받습니다. 서명된 설치 프로그램은 아직 배포하지 않습니다.
+자세한 내용은 [Windows 사용자 안내](https://github.com/90ms/tokeni-bar/blob/main/docs/WINDOWS_USER_GUIDE.ko.md)를 참고하세요.
 
 ## 문서
 
-- [한국어 README](https://github.com/90ms/tokeni-bar/blob/main/README.md)
-- [English README](https://github.com/90ms/tokeni-bar/blob/main/README.en.md)
-- [사용량 표시와 성장 집계](https://github.com/90ms/tokeni-bar/blob/main/docs/usage.ko.md)
-- [Usage display and growth accounting](https://github.com/90ms/tokeni-bar/blob/main/docs/usage.md)
-- [Tokeni 펫 성장과 도감](https://github.com/90ms/tokeni-bar/blob/main/docs/bytebot.ko.md)
-- [Tokeni pet growth and collection](https://github.com/90ms/tokeni-bar/blob/main/docs/bytebot.md)
-- [Tokeni 펫 시스템 정책](https://github.com/90ms/tokeni-bar/blob/main/docs/companion-policy.ko.md)
-- [Tokeni companion system policy](https://github.com/90ms/tokeni-bar/blob/main/docs/companion-policy.md)
-- [Homebrew 설치·업데이트·이전 안내](https://github.com/90ms/tokeni-bar/blob/main/docs/HOMEBREW.ko.md)
-- [Homebrew installation and migration](https://github.com/90ms/tokeni-bar/blob/main/docs/HOMEBREW.md)
+- [전체 문서 목차](https://github.com/90ms/tokeni-bar/blob/main/docs/README.md)
+- [한국어 README](https://github.com/90ms/tokeni-bar/blob/main/README.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/README.en.md)
 
-## 개인정보 보호
+### 사용자 문서
 
-사용량 기록, 펫 상태와 화면 위 펫 설정은 Mac에만 저장됩니다. 펫 및 보상
-상태에는 제공자 이름, 원본 토큰 합계, 프롬프트 또는 응답 내용을 넣지 않습니다.
-분석 도구나 원격 게임 서버도 사용하지 않습니다.
+- [사용량 표시와 성장 집계](https://github.com/90ms/tokeni-bar/blob/main/docs/usage.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/usage.md)
+- [Tokeni 펫 성장과 알 도감](https://github.com/90ms/tokeni-bar/blob/main/docs/bytebot.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/bytebot.md)
+- [로컬 펫 팩 가져오기](https://github.com/90ms/tokeni-bar/blob/main/docs/COMPANION_PACKS.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/COMPANION_PACKS.md)
+- [Homebrew 설치·업데이트·이전 안내](https://github.com/90ms/tokeni-bar/blob/main/docs/HOMEBREW.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/HOMEBREW.md)
+- [Windows 사용자 안내](https://github.com/90ms/tokeni-bar/blob/main/docs/WINDOWS_USER_GUIDE.ko.md)
 
-문제 제보와 기능 제안은
-[GitHub Issues](https://github.com/90ms/tokeni-bar/issues)를 이용해 주세요.
+### 정책 문서
+
+- [Tokeni 펫 시스템 정책](https://github.com/90ms/tokeni-bar/blob/main/docs/companion-policy.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/companion-policy.md)
+
+### 개발 및 기여
+
+- [릴리스 및 배포 절차](https://github.com/90ms/tokeni-bar/blob/main/docs/RELEASING.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/RELEASING.md)
+- [AI 에이전트 스킬 및 작업 워크플로](https://github.com/90ms/tokeni-bar/blob/main/docs/AGENT_SKILLS.ko.md) · [English](https://github.com/90ms/tokeni-bar/blob/main/docs/AGENT_SKILLS.md)
+
+## 제보와 릴리스
+
+문제 제보와 기능 제안은 [GitHub Issues](https://github.com/90ms/tokeni-bar/issues),
+새 버전과 변경 내역은 [GitHub Releases](https://github.com/90ms/tokeni-bar/releases)에서
+확인할 수 있습니다.
